@@ -971,7 +971,9 @@ document.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.t
 try { UI.unlocked = sessionStorage.getItem("cotFlor.u") === "1"; } catch (e) { }
 render();
 if (!S.pin || UI.unlocked) setTimeout(notifyDue, 1200);
-if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0 && window.PWA) navigator.serviceWorker.register("sw.js").catch(function () { });
+if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0 && window.PWA) {
+  navigator.serviceWorker.register("sw.js?v=3", { updateViaCache: "none" }).catch(function () { });
+}
 
 </script>
 </body>
